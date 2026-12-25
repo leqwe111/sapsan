@@ -1,0 +1,113 @@
+:root {
+  --ink: #f2f6fa;
+  --muted: #b3c0ce;
+  --panel: rgb(9 17 28 / 0.72);
+  --edge: rgb(190 210 235 / 0.16);
+  --power: #5aa2ff;
+  --brake: #ffb03a;
+  --red: #d9222a;
+  color-scheme: dark;
+  font-family: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Segoe UI', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #0b1420; color: var(--ink); }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#hud { position: fixed; inset: 0; pointer-events: none; user-select: none; }
+#hud :is(button, input, label) { pointer-events: auto; }
+button, input { font: inherit; color: inherit; }
+:focus-visible, label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Верх: название и сцена */
+.top { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: max(18px, env(safe-area-inset-top)) 22px 0; }
+h1 { font-size: 26px; font-weight: 700; line-height: 1; text-shadow: 0 1px 10px rgb(0 0 0 / 0.55); }
+h1 small { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; }
+.scene-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.choice { display: flex; min-width: 0; padding: 3px; border: 1px solid var(--edge); border-radius: 9px; background: var(--panel); }
+.choice legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.choice label { border-radius: 6px; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice span { display: block; padding: 7px 11px; border-radius: 6px; font-size: 14px; line-height: 1.15; white-space: nowrap; color: var(--muted); }
+.choice label:hover span { color: var(--ink); }
+.choice input:checked + span { background: var(--ink); color: #0b1420; }
+
+/* Спидометр */
+.dial { position: absolute; left: 22px; bottom: max(20px, env(safe-area-inset-bottom)); width: 226px; padding: 14px 14px 12px; border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); text-align: center; }
+.dial svg { display: block; width: 100%; }
+.dial path { fill: none; }
+.dial .track { stroke: rgb(255 255 255 / 0.13); stroke-width: 7; }
+.dial .value { stroke: var(--red); stroke-width: 7; }
+.ticks path { stroke: rgb(255 255 255 / 0.4); stroke-width: 1; }
+.ticks .major { stroke: #fff; stroke-width: 2; }
+.ticks text { fill: var(--muted); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+.speed { position: absolute; inset: 88px 0 auto; line-height: 1; }
+.speed output { display: block; font-size: 40px; font-weight: 700; }
+.speed span { font-size: 13px; color: var(--muted); }
+.status { min-height: 18px; font-size: 14px; line-height: 18px; }
+
+/* Тумблеры */
+.switches { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); display: flex; gap: 6px; transform: translateX(-50%); }
+.switches button { position: relative; min-width: 96px; padding: 10px 12px 14px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); font-size: 14px; cursor: pointer; }
+.switches button::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 7px; height: 2px; border-radius: 1px; background: rgb(255 255 255 / 0.2); }
+.switches button[aria-pressed='true']::after { background: #58e39a; box-shadow: 0 0 8px #58e39a; }
+.switches button:hover { background: rgb(28 44 64 / 0.85); }
+.switches .horn:active::after { background: var(--brake); }
+kbd { margin-right: 7px; font: inherit; color: var(--muted); }
+
+/* Рычаг */
+.drive { position: absolute; right: 22px; bottom: max(20px, env(safe-area-inset-bottom)); width: 108px; padding: 12px; border: 1px solid var(--edge); border-radius: 16px; background: var(--panel); text-align: center; }
+.drive output { display: block; font-size: 19px; font-weight: 700; line-height: 24px; }
+.lever { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 4px 0 10px; }
+.cap { font-size: 13px; color: var(--muted); }
+.lever input { appearance: none; writing-mode: vertical-lr; direction: rtl; width: 52px; height: 180px; background: linear-gradient(var(--edge), var(--edge)) center / 34px 2px no-repeat, linear-gradient(to bottom, var(--power), rgb(255 255 255 / 0.2) 48% 52%, var(--brake)) center / 5px 100% no-repeat; cursor: grab; touch-action: none; }
+.lever input:active { cursor: grabbing; }
+.lever input::-webkit-slider-thumb { appearance: none; width: 24px; height: 52px; border: 0; border-radius: 6px; background: linear-gradient(to bottom, transparent 10px, #0b1420 10px 14px, transparent 14px), var(--tone, var(--ink)); box-shadow: 0 3px 10px rgb(0 0 0 / 0.5); }
+.lever input::-moz-range-thumb { width: 52px; height: 24px; border: 0; border-radius: 6px; background: var(--tone, var(--ink)); }
+.emergency { width: 100%; padding: 9px 0; border: 0; border-radius: 8px; background: var(--red); font-weight: 700; cursor: pointer; }
+.emergency:hover { background: #b91820; }
+
+/* Стартовый экран */
+.intro { position: absolute; inset: 0; display: grid; align-items: end; padding: clamp(24px, 7vw, 96px); background: linear-gradient(to top, rgb(6 12 21 / 0.92), rgb(6 12 21 / 0.25) 70%); pointer-events: auto; transition: opacity 0.6s, visibility 0.6s; }
+.intro.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro .brand { font-size: clamp(38px, 7vw, 84px); font-weight: 700; line-height: 1; text-wrap: balance; }
+.intro button { margin: 28px 0 20px; padding: 15px 34px; border: 0; border-radius: 10px; background: var(--red); font-size: 19px; font-weight: 700; cursor: pointer; }
+.intro button:disabled { background: #38465a; cursor: progress; }
+.intro .hint { max-width: 54ch; font-size: 16px; line-height: 1.5; color: #d3dde7; }
+
+@media (max-width: 860px) {
+  .top { flex-direction: column; gap: 10px; padding: 12px 12px 0; }
+  h1 { font-size: 20px; }
+  h1 small { display: inline; margin-left: 8px; }
+  .scene-controls { align-items: flex-start; max-width: 100%; }
+  .choice { max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+  .choice span { padding: 8px 9px; font-size: 13px; }
+  .dial { left: 12px; bottom: 74px; width: 168px; padding: 10px; }
+  .speed { inset: 60px 0 auto; }
+  .speed output { font-size: 36px; }
+  .ticks text { display: none; }
+  .status { font-size: 13px; }
+  .drive { right: 12px; bottom: 74px; }
+  .lever input { height: 150px; }
+  .switches { left: 12px; right: 12px; bottom: 14px; transform: none; }
+  .switches button { flex: 1; min-width: 0; padding: 10px 4px 14px; font-size: 13px; }
+  kbd { display: none; }
+}
+
+@media (max-height: 560px) {
+  h1 small { display: none; }
+  .top { flex-direction: row; }
+  .scene-controls { flex-flow: row wrap; justify-content: flex-end; }
+  .dial { width: 150px; bottom: 12px; padding: 8px; }
+  .speed { inset: 52px 0 auto; }
+  .speed output { font-size: 32px; }
+  .ticks text, kbd, .cap { display: none; }
+  .drive { bottom: 12px; padding: 8px; }
+  .lever input { height: 104px; }
+  .switches { left: 174px; right: 132px; bottom: 12px; transform: none; justify-content: center; }
+  .switches button { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { transition: none; }
+}
